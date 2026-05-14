@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Estudiantes</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="contenedor">
+
+    <h1>Registro de Estudiantes</h1>
+
+    <input 
+      type="text" 
+      id="nombre" 
+      placeholder="Nombre completo"
+    >
+
+    <select id="carrera">
+      <option value="IAS">IAS</option>
+      <option value="IME">IME</option>
+      <option value="IMA">IMA</option>
+      <option value="ITS">ITS</option>
+    </select>
+
+    <button onclick="guardarEstudiante()">
+      Guardar Estudiante
+    </button>
+
+    <div id="mensaje"></div>
+
+  </div>
+
+  <script type="module">
+
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm'
+
+    const supabaseUrl = 'https://jixqyzpjtxkklukqpqjb.supabase.co'
+    const supabaseKey = 'sb_publishable_CU166zH_x5r9fA6P-zAk0g_o3u9gd_X'
+
+    const supabase = createClient(supabaseUrl, supabaseKey)
+
+    async function guardarEstudiante() {
+
+      const nombre = document.getElementById('nombre').value
+      const carrera = document.getElementById('carrera').value
+      const mensaje = document.getElementById('mensaje')
+
+      const { error } = await supabase
+        .from('estudiantes')
+        .insert([
+          {
+            nombre,
+            carrera
+          }
+        ])
+
+      if (error) {
+
+        mensaje.style.color = 'red'
+        mensaje.textContent = 'Error al guardar estudiante'
+
+        console.log(error)
+
+      } else {
+
+        mensaje.style.color = 'green'
+        mensaje.textContent = 'Estudiante guardado correctamente'
+
+        document.getElementById('nombre').value = ''
+      }
+    }
+
+    window.guardarEstudiante = guardarEstudiante
+
+  </script>
+
+</body>
+</html>
